@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Descubra sua Casa | SON</title>
+<meta name="description" content="Deus preparou um lugar onde seus dons podem florescer. Viva uma experiência de discernimento e descubra qual Casa do SON combina com a sua missão: Águia, Árvore da Vida, Grão de Trigo ou Cruz.">
+<meta name="theme-color" content="#0B0B0F">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Descubra sua Casa | SON">
+<meta property="og:description" content="Deus preparou um lugar onde seus dons podem florescer. Responda e descubra sua Casa.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230B0B0F' stroke='%23C9A24B' stroke-width='4'/%3E%3Cpath d='M50 20 L58 45 L50 80 L42 45 Z' fill='%23C9A24B'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- Preloader: carregamento elegante antes de revelar o app -->
+<div id="preloader" aria-hidden="true">
+  <div class="preloader-mark">
+    <svg viewBox="0 0 100 100" fill="none"><path d="M50 15 L60 45 L50 85 L40 45 Z" fill="#C9A24B"/><circle cx="50" cy="50" r="44" stroke="#C9A24B" stroke-width="2" opacity="0.5"/></svg>
+  </div>
+</div>
+
+<canvas id="particles"></canvas>
+<canvas id="confetti-canvas"></canvas>
+<div class="light-orb gold" aria-hidden="true"></div>
+<div class="light-orb purple" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main class="app">
+
+  <!-- LANDING -->
+  <section class="screen active landing" id="screen-landing" aria-labelledby="landing-title">
+    <div class="brand">
+      <div class="brand-mark" id="logo-slot">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 15 L60 45 L50 85 L40 45 Z" fill="#C9A24B"/><circle cx="50" cy="50" r="44" stroke="#C9A24B" stroke-width="2" opacity="0.5"/></svg>
+      </div>
+      <small>SON &middot; Jovens</small>
+    </div>
+    <span class="kicker">Um convite ao discernimento</span>
+    <h1 id="landing-title">Deus preparou um lugar onde seus <span>dons</span> podem florescer.</h1>
+    <p class="sub">Antes de qualquer missão, existe um chamado. Reserve alguns minutos, respire fundo e deixe que suas respostas revelem a Casa que já foi preparada para você dentro do SON.</p>
+    <div class="meta-row">
+      <span>⏱ <b>4 minutos</b></span>
+      <span>✦ <b>12 perguntas</b></span>
+      <span>🛡 <b>4 Casas</b></span>
+    </div>
+    <button class="btn" id="btn-start">Descobrir minha Casa</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="screen-quiz" aria-labelledby="question-text">
+    <button class="quiz-back" id="btn-back" type="button" aria-label="Voltar para a pergunta anterior">← Voltar</button>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>Pergunta <b id="q-current">1</b> de <b id="q-total">12</b></span>
+        <span id="q-percent">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <p class="progress-message" id="progress-message" aria-live="polite">Estamos conhecendo você…</p>
+    <div class="card">
+      <h2 id="question-text">—</h2>
+      <div class="options" id="options-wrap" role="radiogroup" aria-label="Alternativas"></div>
+    </div>
+  </section>
+
+
+  <!-- LOADING -->
+  <section class="screen loading" id="screen-loading" aria-live="polite">
+    <div class="shields" id="loading-shields">
+      <div class="shield-slot" data-house="aguia"><div class="beam"></div><svg viewBox="0 0 64 74"><path d="M32 4 L58 16 V38 C58 56 46 66 32 70 C18 66 6 56 6 38 V16 Z" fill="#241833" stroke="#C9A24B" stroke-width="2"/></svg></div>
+      <div class="shield-slot" data-house="grao"><div class="beam"></div><svg viewBox="0 0 64 74"><path d="M32 4 L58 16 V38 C58 56 46 66 32 70 C18 66 6 56 6 38 V16 Z" fill="#241833" stroke="#C9A24B" stroke-width="2"/></svg></div>
+      <div class="shield-slot" data-house="cruz"><div class="beam"></div><svg viewBox="0 0 64 74"><path d="M32 4 L58 16 V38 C58 56 46 66 32 70 C18 66 6 56 6 38 V16 Z" fill="#241833" stroke="#C9A24B" stroke-width="2"/></svg></div>
+    </div>
+    <p class="tag">Discernindo sua missão&hellip;</p>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen result" id="screen-result" aria-labelledby="result-name">
+    <img class="result-shield" id="result-image" src="" alt="" width="150" height="178" loading="lazy">
+    <p class="eyebrow">Sua casa é</p>
+    <h2 id="result-name">—</h2>
+    <p class="tagline" id="result-tagline">—</p>
+    <p class="desc" id="result-desc">—</p>
+    <div class="verse">
+      <p id="result-verse">—</p>
+      <span id="result-verse-ref">—</span>
+    </div>
+
+    <div class="result-section">
+      <h3>Por que esta Casa combina com você</h3>
+      <p id="result-whyfit">—</p>
+    </div>
+    <div class="result-section">
+      <h3>O que você viverá nesta Casa</h3>
+      <ul id="result-live-list"></ul>
+    </div>
+    <div class="result-section">
+      <h3>Próximos passos</h3>
+      <ul id="result-steps-list"></ul>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="btn-join">Entrar na Casa</button>
+      <div class="actions-row">
+        <button class="btn btn-ghost" id="btn-share">Compartilhar resultado</button>
+        <button class="btn btn-ghost" id="btn-restart">Refazer o teste</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>SON &middot; Descubra sua Casa</footer>
+
+<!-- Módulos do app, nesta ordem: config → dados → armazenamento → app -->
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/quiz-data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
